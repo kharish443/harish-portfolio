@@ -16,6 +16,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { OG_BANNERS } from './og-banners.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE_URL = (process.env.SITE_URL || 'https://onlyharish.vercel.app').replace(/\/+$/, '');
@@ -282,8 +283,8 @@ const pageScript = `<script>
 })();
 </script>`;
 
-function pageShell({ title, description, canonical, type = 'website', jsonLd = '', body }) {
-  const ogImage = `${SITE_URL}/og-image.jpg`;
+function pageShell({ title, description, canonical, type = 'website', jsonLd = '', body, image = null, imageAlt = 'Portrait of Harish' }) {
+  const ogImage = image || `${SITE_URL}/og-image.jpg`;
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -298,8 +299,11 @@ function pageShell({ title, description, canonical, type = 'website', jsonLd = '
 <meta property="og:description" content="${esc(description)}" />
 <meta property="og:url" content="${esc(canonical)}" />
 <meta property="og:image" content="${ogImage}" />
-<meta property="og:image:alt" content="Portrait of Harish" />
-<meta name="twitter:card" content="summary" />
+<meta property="og:image:alt" content="${esc(imageAlt)}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="${esc(title)}" />
 <meta name="twitter:description" content="${esc(description)}" />
 <meta name="twitter:image" content="${ogImage}" />
@@ -350,6 +354,16 @@ if (ogImageData) {
   fs.writeFileSync(path.join(root, 'og-image.jpg'), Buffer.from(base64, 'base64'));
 }
 
+// per-post social preview banners: og/<slug>.jpg (1200x630)
+const ogDir = path.join(root, 'og');
+fs.rmSync(ogDir, { recursive: true, force: true });
+fs.mkdirSync(ogDir, { recursive: true });
+for (const [slug, base64] of Object.entries(OG_BANNERS)) {
+  fs.writeFileSync(path.join(ogDir, `${slug}.jpg`), Buffer.from(base64, 'base64'));
+}
+const postImage = (post) =>
+  OG_BANNERS[post.slug] ? `${SITE_URL}/og/${post.slug}.jpg` : `${SITE_URL}/og-image.jpg`;
+
 for (const [index, post] of posts.entries()) {
   const other = posts.find((p) => p.slug !== post.slug);
   const subject = encodeURIComponent(post.emailSubject || 'Hello Harish');
@@ -363,7 +377,7 @@ for (const [index, post] of posts.entries()) {
       author: { '@type': 'Person', name: 'Harish Kandhasamy', alternateName: 'Harish', url: `${SITE_URL}/` },
       mainEntityOfPage: post.url,
       url: post.url,
-      image: `${SITE_URL}/og-image.jpg`,
+      image: postImage(post),
       keywords: post.tags.join(', '),
       articleSection: post.category || 'Blog',
       inLanguage: 'en',
@@ -418,6 +432,8 @@ for (const [index, post] of posts.entries()) {
       type: 'article',
       jsonLd,
       body,
+      image: postImage(post),
+      imageAlt: `${post.title} - banner with portrait of Harish`,
     })
   );
   console.log(`built ${post.path}`);

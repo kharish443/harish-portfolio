@@ -41,7 +41,12 @@ and plain "AI" in the body text.
   RSS feed, reusing the homepage design, and injects the Writing-page
   cards into `index.html` between the `BLOG_POSTS_START` / `BLOG_POSTS_END`
   markers.
-- Generated files (`blog/`, `sitemap.xml`, `feed.xml`, `og-image.jpg`) are
+- Each post can have a social preview banner (1200x630) shown when its
+  link is shared on LinkedIn and other platforms. Banners live as base64
+  in `scripts/og-banners.mjs`, keyed by post slug, and are written to
+  `og/<slug>.jpg` at build time. Posts without a banner fall back to the
+  portrait image. Ask Muse to create a banner for a new post.
+- Generated files (`blog/`, `og/`, `sitemap.xml`, `feed.xml`, `og-image.jpg`) are
   gitignored because Vercel regenerates them on each build.
 - When a custom domain is attached, set `SITE_URL` in Vercel to the new
   domain (for example `https://onlyharish.com`) and every canonical,
