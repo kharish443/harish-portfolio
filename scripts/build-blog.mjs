@@ -433,7 +433,7 @@ for (const [index, post] of posts.entries()) {
       jsonLd,
       body,
       image: postImage(post),
-      imageAlt: `${post.title} - banner with portrait of Harish`,
+      imageAlt: `${post.title} - article banner`,
     })
   );
   console.log(`built ${post.path}`);
