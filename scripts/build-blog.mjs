@@ -476,6 +476,7 @@ home = home.replace(
 );
 home = home.replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${SITE_URL}/$2`);
 home = home.replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${SITE_URL}/$2`);
+home = home.replace(/(<meta property="og:image" content=")[^"]*(")/, `$1${SITE_URL}/og-image.jpg$2`);
 if (home !== indexHtml) fs.writeFileSync(indexPath, home);
 
 // sitemap, feed, robots
