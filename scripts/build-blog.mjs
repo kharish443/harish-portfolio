@@ -20,7 +20,7 @@ import { OG_BANNERS } from './og-banners.mjs';
 import { animatedBanner } from './animated-banners.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SITE_URL = (process.env.SITE_URL || 'https://onlyharish.vercel.app').replace(/\/+$/, '');
+const SITE_URL = (process.env.SITE_URL || 'https://onlyharish.com').replace(/\/+$/, '');
 const indexPath = path.join(root, 'index.html');
 const contentDir = path.join(root, 'content', 'blog');
 

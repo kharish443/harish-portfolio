@@ -1,7 +1,7 @@
 # Harish Portfolio
 
 Personal portfolio website for Harish, hosted on Vercel from this repository
-(live at https://onlyharish.vercel.app). Pushing to `main` redeploys it
+(live at https://onlyharish.com). Pushing to `main` redeploys it
 automatically.
 
 ## How to add a blog post
