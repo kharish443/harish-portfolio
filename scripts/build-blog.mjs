@@ -332,8 +332,11 @@ function postEntry(post, index) {
   const pv = index % 2 === 0 ? 'pv-1' : 'pv-2';
   const category = String(post.category || 'Blog').toUpperCase();
   const excerpt = post.excerpt || post.description || post.standfirst || '';
+  const visual = OG_BANNERS[post.slug]
+    ? `<div class="post-visual post-visual-img"><img src="/og/${post.slug}.jpg" alt="" loading="lazy" width="1200" height="630" /></div>`
+    : `<div class="post-visual ${pv}"><span class="emo" aria-hidden="true">${esc(post.emoji || '✉️')}</span><span class="vlabel">BLOG · ${esc(category)}</span></div>`;
   return `        <a class="post-entry" href="${post.path}">
-          <div class="post-visual ${pv}"><span class="emo" aria-hidden="true">${esc(post.emoji || '✉️')}</span><span class="vlabel">BLOG · ${esc(category)}</span></div>
+          ${visual}
           <time datetime="${esc(post.date)}">${prettyDate(post.date)} · ${esc(post.readTime)}</time>
           <h3>${esc(post.title)}</h3>
           <p>${esc(excerpt)}</p>
@@ -399,6 +402,7 @@ for (const [index, post] of posts.entries()) {
           <div class="meta"><time datetime="${esc(post.date)}" itemprop="datePublished">${prettyDate(post.date)}</time><br />${esc(post.readTime)}</div>
         </div>
       </header>
+      ${OG_BANNERS[post.slug] ? `<figure class="post-banner"><img src="/og/${post.slug}.jpg" alt="${esc(post.title)} - article banner" width="1200" height="630" /></figure>` : ''}
       <div class="prose" itemprop="articleBody">
         ${post.html}
       </div>
