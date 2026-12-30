@@ -3,3 +3,12 @@ blog/
 sitemap.xml
 feed.xml
 og-image.jpg
+work/
+og/
+assets/
+focus/
+experience/
+about/
+contact/
+llms.txt
+robots.txt

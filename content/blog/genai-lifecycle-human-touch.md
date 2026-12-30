@@ -5,9 +5,9 @@ date: 2026-12-29
 description: "How Harish uses ChatGPT, Claude, Gemini and Muse across journey planning, campaign production and workflow thinking, while keeping human judgement at the centre."
 standfirst: "I use AI to explore ideas, organise work and move from a blank page to a stronger first draft. It can support much more than copywriting, but the decisions about voice, accuracy, empathy and consent still belong to a person."
 excerpt: "A practical look at how I use ChatGPT, Claude, Gemini and Muse for journey planning, campaign work and workflow thinking, while keeping human judgement in the process."
-category: "GenAI workflows"
+category: "Gen AI workflows"
 emoji: "✨"
-tags: "GenAI, Prompt orchestration, Lifecycle marketing, Marketing automation"
+tags: "Gen AI, Prompt orchestration, Lifecycle marketing, Marketing automation"
 draft: false
 readTime: "4 min read"
 ctaHeading: "Using AI in your lifecycle work too?"
@@ -15,7 +15,7 @@ ctaText: "I am interested in how other marketers are bringing AI into lifecycle 
 emailSubject: "AI lifecycle conversation"
 ---
 
-I use generative AI (GenAI) regularly, but I do not see it as a replacement for the person making the decisions behind a customer journey. Tools such as ChatGPT, Claude, Gemini and Muse have become useful parts of how I plan journeys and work through campaigns. They help me get started faster, explore more possibilities and organise information. They do not know the person who will receive the message, and they cannot take responsibility for how that message lands.
+I use generative AI (Gen AI) regularly, but I do not see it as a replacement for the person making the decisions behind a customer journey. Tools such as ChatGPT, Claude, Gemini and Muse have become useful parts of how I plan journeys and work through campaigns. They help me get started faster, explore more possibilities and organise information. They do not know the person who will receive the message, and they cannot take responsibility for how that message lands.
 
 One change in how I work has been moving away from searching for a single perfect prompt. I get better results by using a sequence of prompts, each with a clear purpose, where the output from one step helps shape the next. I think of it as prompt orchestration: a repeatable way to brief, explore, refine and review.
 
