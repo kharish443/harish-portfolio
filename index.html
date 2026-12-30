@@ -1229,7 +1229,10 @@
 (function(){
   function redirectBlogHash(){
     var m = window.location.hash.match(/^#\/?blog\/([a-z0-9-]+)\/?$/);
-    if (m) window.location.replace("/blog/" + m[1] + "/");
+    if (m) { window.location.replace("/blog/" + m[1] + "/"); return; }
+    var routes = { focus:"/focus/", work:"/work/", experience:"/experience/", writing:"/blog/", blog:"/blog/", about:"/about/", contact:"/contact/", journey:"/focus/", toolkit:"/about/" };
+    var h = window.location.hash.replace(/^#\/?/, "").replace(/\/$/, "");
+    if (routes[h]) window.location.replace(routes[h]);
   }
   redirectBlogHash();
   window.addEventListener("hashchange", redirectBlogHash);
@@ -1267,18 +1270,18 @@
     <p class="splash-positioning">Marketing Operations. Lifecycle Thinking. Intelligent Automation.</p>
     <p class="splash-support">Bringing strategy, technology and customer experience together to make marketing work better.</p>
     <div class="splash-ctas">
-      <a class="enter-btn" href="#work" aria-label="Explore my work, selected case studies">Explore my work
+      <a class="enter-btn" href="/work/" aria-label="Explore my work, selected case studies">Explore my work
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-      <a class="cta-secondary" href="#writing" aria-label="Read my ideas, articles and writing">Read my ideas</a>
+      <a class="cta-secondary" href="/blog/" aria-label="Read my ideas, articles and writing">Read my ideas</a>
     </div>
     <nav class="splash-nav" aria-label="Sections">
-      <a href="#focus">Focus</a>
-      <a href="#work">Work</a>
-      <a href="#experience">Experience</a>
-      <a href="#writing">Writing</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
+      <a href="/focus/">Focus</a>
+      <a href="/work/">Work</a>
+      <a href="/experience/">Experience</a>
+      <a href="/blog/">Writing</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
     </nav>
     <p class="hint">Tap the portrait, or press Enter</p>
   </div>
@@ -1287,7 +1290,7 @@
 <!-- ================= HEADER (inner pages) ================= -->
 <header class="site-header" id="site-header" hidden>
   <div class="header-in">
-    <a class="avatar-link" href="#top" aria-label="Harish - back to the start">
+    <a class="avatar-link" href="/" aria-label="Harish - back to the start">
       <img class="portrait-light" src="/assets/img-a8a1f13d65.jpeg" alt="" /><img class="portrait-dark" src="/assets/img-dark-portrait.jpeg" alt="" aria-hidden="true" />
       <span class="sleep sleep-mini" aria-hidden="true"><span class="moon">☾</span><span class="zzz">z z z</span></span>
     </a>
@@ -1297,12 +1300,12 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </button>
       <nav class="dropdown" id="dropdown" aria-label="Sections">
-        <a href="#focus" data-nav="focus"><span class="bar"></span>Focus<span class="emo" aria-hidden="true">🎯</span></a>
-        <a href="#work" data-nav="work"><span class="bar"></span>Work<span class="emo" aria-hidden="true">🧩</span></a>
-        <a href="#experience" data-nav="experience"><span class="bar"></span>Experience<span class="emo" aria-hidden="true">💼</span></a>
-        <a href="#writing" data-nav="writing"><span class="bar"></span>Writing<span class="emo" aria-hidden="true">✍️</span></a>
-        <a href="#about" data-nav="about"><span class="bar"></span>About<span class="emo" aria-hidden="true">👋</span></a>
-        <a href="#contact" data-nav="contact"><span class="bar"></span>Contact<span class="emo" aria-hidden="true">💌</span></a>
+        <a href="/focus/" data-nav="focus"><span class="bar"></span>Focus<span class="emo" aria-hidden="true">🎯</span></a>
+        <a href="/work/" data-nav="work"><span class="bar"></span>Work<span class="emo" aria-hidden="true">🧩</span></a>
+        <a href="/experience/" data-nav="experience"><span class="bar"></span>Experience<span class="emo" aria-hidden="true">💼</span></a>
+        <a href="/blog/" data-nav="writing"><span class="bar"></span>Writing<span class="emo" aria-hidden="true">✍️</span></a>
+        <a href="/about/" data-nav="about"><span class="bar"></span>About<span class="emo" aria-hidden="true">👋</span></a>
+        <a href="/contact/" data-nav="contact"><span class="bar"></span>Contact<span class="emo" aria-hidden="true">💌</span></a>
       </nav>
       <button type="button" class="theme-switch on-light" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false" title="Switch theme">
         <span class="knob">
@@ -1723,12 +1726,12 @@
 
 <footer id="site-footer" hidden>
   <nav class="foot-nav" aria-label="Footer">
-    <a href="#focus">Focus</a>
-    <a href="#work">Work</a>
-    <a href="#experience">Experience</a>
-    <a href="#writing">Writing</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
+    <a href="/focus/">Focus</a>
+    <a href="/work/">Work</a>
+    <a href="/experience/">Experience</a>
+    <a href="/blog/">Writing</a>
+    <a href="/about/">About</a>
+    <a href="/contact/">Contact</a>
   </nav>
   <p>Harish Kandhasamy · <span id="footer-year"></span></p>
 </footer>
@@ -1792,7 +1795,7 @@
     }, 3400);
   }
   var disc = document.getElementById("disc-btn");
-  if (disc) disc.addEventListener("click", function(){ location.hash = "#focus"; });
+  if (disc) disc.addEventListener("click", function(){ window.location.href = "/focus/"; });
   var splashEl = document.getElementById("view-splash");
   if (disc && splashEl && !reduced && window.matchMedia("(pointer: fine)").matches) {
     splashEl.addEventListener("pointermove", function(e){

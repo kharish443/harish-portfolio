@@ -365,7 +365,7 @@ function extractHeader(currentLabel, currentNav = 'writing') {
   header = header.replace(/\s+hidden(?=[\s>])/, '');
   header = header.replace(/<span id="section-name">[^<]*<\/span>/, `<span id="section-name">${currentLabel}</span>`);
   header = header.replace(
-    new RegExp(`(<a href="#${currentNav}" data-nav="${currentNav}")`),
+    new RegExp(`(<a href="/${currentNav === 'writing' ? 'blog' : currentNav}/" data-nav="${currentNav}")`),
     '$1 aria-current="page"'
   );
   return homeLinks(header);
