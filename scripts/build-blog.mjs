@@ -402,7 +402,6 @@ for (const [index, post] of posts.entries()) {
           <div class="meta"><time datetime="${esc(post.date)}" itemprop="datePublished">${prettyDate(post.date)}</time><br />${esc(post.readTime)}</div>
         </div>
       </header>
-      ${OG_BANNERS[post.slug] ? `<figure class="post-banner"><img src="/og/${post.slug}.jpg" alt="${esc(post.title)} - article banner" width="1200" height="630" /></figure>` : ''}
       <div class="prose" itemprop="articleBody">
         ${post.html}
       </div>
