@@ -17,6 +17,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { OG_BANNERS } from './og-banners.mjs';
+import { animatedBanner } from './animated-banners.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE_URL = (process.env.SITE_URL || 'https://onlyharish.vercel.app').replace(/\/+$/, '');
@@ -332,9 +333,9 @@ function postEntry(post, index) {
   const pv = index % 2 === 0 ? 'pv-1' : 'pv-2';
   const category = String(post.category || 'Blog').toUpperCase();
   const excerpt = post.excerpt || post.description || post.standfirst || '';
-  const visual = OG_BANNERS[post.slug]
+  const visual = animatedBanner(post.slug, category.toUpperCase(), post.title) || (OG_BANNERS[post.slug]
     ? `<div class="post-visual post-visual-img"><img src="/og/${post.slug}.jpg" alt="" loading="lazy" width="1200" height="630" /></div>`
-    : `<div class="post-visual ${pv}"><span class="emo" aria-hidden="true">${esc(post.emoji || '✉️')}</span><span class="vlabel">BLOG · ${esc(category)}</span></div>`;
+    : `<div class="post-visual ${pv}"><span class="emo" aria-hidden="true">${esc(post.emoji || '✉️')}</span><span class="vlabel">BLOG · ${esc(category)}</span></div>`);
   return `        <a class="post-entry" href="${post.path}">
           ${visual}
           <time datetime="${esc(post.date)}">${prettyDate(post.date)} · ${esc(post.readTime)}</time>

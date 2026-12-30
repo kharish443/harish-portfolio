@@ -417,6 +417,41 @@
     .post-visual-img img{transition:none}
     .post-entry:hover .post-visual-img img{transform:none}
   }
+  /* animated topic banners in Writing cards (static image stays the social preview) */
+  .abanner{padding:0;background:#f6f4ff;animation:none;border:1px solid var(--line);border-bottom:6px solid #6d28d9}
+  .abanner::after{display:none}
+  .abanner::before{z-index:3}
+  .abanner-pill{position:absolute;top:22px;left:30px;background:#ede9fe;color:#6d28d9;font-weight:600;font-size:12.5px;letter-spacing:.04em;padding:6px 14px;border-radius:999px}
+  .abanner-title{position:absolute;left:30px;top:56%;transform:translateY(-50%);width:56%;color:#261054;font-weight:800;font-size:clamp(19px,3.2vw,28px);line-height:1.24;letter-spacing:-.01em}
+  .abanner-art{position:absolute;right:4.5%;top:50%;transform:translateY(-50%);width:158px;height:158px;transition:transform .6s cubic-bezier(.22,.61,.36,1)}
+  .abanner-art svg{width:100%;height:100%;overflow:visible}
+  .post-entry:hover .abanner-art{transform:translateY(-50%) scale(1.07)}
+  .ab-ring{fill:none;stroke:#c4b5fd;stroke-width:2.5}
+  .ab-vs{stroke:#6d28d9;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .ab-node,.ab-orbit,.ab-spark,.ab-ringp,.ab-loopspin{transform-origin:center;transform-box:fill-box}
+  .ab-node{animation:abPulse 2.4s ease-in-out infinite}
+  .ab-orbit{animation:abSpin 16s linear infinite}
+  .ab-spark{animation:abTwinkle 2.6s ease-in-out infinite}
+  .ab-path{stroke-dasharray:7 9;animation:abDash 1.6s linear infinite}
+  .ab-env{animation:abBob 3s ease-in-out infinite}
+  .ab-wave{animation:abWave 1.9s ease-out infinite}
+  .ab-caret{animation:abCaret 1.05s steps(1) infinite}
+  .ab-ringp{animation:abRingPulse 2.6s ease-out infinite}
+  .ab-loopspin{animation:abSpin 7s linear infinite}
+  @keyframes abPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.55}}
+  @keyframes abSpin{to{transform:rotate(360deg)}}
+  @keyframes abTwinkle{0%,100%{transform:scale(1) rotate(0deg);opacity:1}50%{transform:scale(.72) rotate(18deg);opacity:.6}}
+  @keyframes abDash{to{stroke-dashoffset:-46}}
+  @keyframes abBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  @keyframes abWave{0%{opacity:0;transform:translateX(-4px)}35%{opacity:1}100%{opacity:0;transform:translateX(9px)}}
+  @keyframes abCaret{0%,49%{opacity:1}50%,100%{opacity:0}}
+  @keyframes abRingPulse{0%{transform:scale(.72);opacity:.9}100%{transform:scale(1.18);opacity:0}}
+  @media (max-width:640px){.abanner-art{width:112px;height:112px}.abanner-title{width:58%}}
+  @media (prefers-reduced-motion: reduce){
+    .abanner *{animation:none!important}
+    .abanner-art{transition:none}
+    .post-entry:hover .abanner-art{transform:translateY(-50%)}
+  }
   .post-entry time{display:block;font-family:var(--mono);font-size:13px;color:var(--faint);margin:24px 0 8px}
   .post-entry h3{margin:0;font-size:clamp(24px,4.4vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.22}
   .post-entry p{color:var(--muted);margin:12px 0 0;max-width:640px;font-size:16.5px}
@@ -1022,7 +1057,7 @@
       <div class="post-list">
         <!-- BLOG_POSTS_START -->
         <a class="post-entry" href="/blog/ai-agents-marketing-automation-2027/">
-          <div class="post-visual post-visual-img"><img src="/og/ai-agents-marketing-automation-2027.jpg" alt="" loading="lazy" width="1200" height="630" /></div>
+          <div class="post-visual abanner" aria-hidden="true"><span class="abanner-pill">AI WORKFLOWS</span><span class="abanner-title">AI Agents in Marketing Automation: From Workflows to Decisions in 2027</span><span class="abanner-art"><svg viewBox="0 0 300 300" focusable="false"><circle class="ab-ring" cx="150" cy="150" r="146"/><path d="M150 54v192M54 150h192" stroke="#c4b5fd" stroke-width="4"/><g class="ab-orbit"><circle class="ab-node" cx="150" cy="54" r="13" fill="#6d28d9"/><circle class="ab-node" cx="246" cy="150" r="13" fill="#6d28d9" style="animation-delay:.6s"/><circle class="ab-node" cx="150" cy="246" r="13" fill="#6d28d9" style="animation-delay:1.2s"/><circle class="ab-node" cx="54" cy="150" r="13" fill="#6d28d9" style="animation-delay:1.8s"/></g><circle cx="150" cy="150" r="30" fill="#6d28d9"/><path class="ab-spark" d="M150 134l4.5 11.5L166 150l-11.5 4.5L150 166l-4.5-11.5L134 150l11.5-4.5z" fill="#fff"/></svg></span></div>
           <time datetime="2026-12-30">30 December 2026 · 14 min read</time>
           <h3>AI Agents in Marketing Automation: From Workflows to Decisions in 2027</h3>
           <p>AI agents are moving marketing automation from fixed workflows to goal-led decisions. Here is where agentic AI helps lifecycle marketing today, where it should not be trusted yet, and how to start in 2027.</p>
@@ -1030,7 +1065,7 @@
         </a>
 
         <a class="post-entry" href="/blog/batch-and-blast-to-journeys/">
-          <div class="post-visual post-visual-img"><img src="/og/batch-and-blast-to-journeys.jpg" alt="" loading="lazy" width="1200" height="630" /></div>
+          <div class="post-visual abanner" aria-hidden="true"><span class="abanner-pill">LIFECYCLE MARKETING</span><span class="abanner-title">From Batch-and-Blast to Journeys People Actually Want</span><span class="abanner-art"><svg viewBox="0 0 300 300" focusable="false"><circle class="ab-ring" cx="150" cy="150" r="146"/><path class="ab-path" d="M34 246c52-58 74-16 118-52s66-70 114-104" stroke="#c4b5fd" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="34" cy="246" r="9" fill="#6d28d9"/><circle cx="266" cy="90" r="9" fill="#6d28d9"/><g class="ab-env"><rect x="78" y="104" width="144" height="96" rx="14" class="ab-vs" stroke-width="8"/><path d="M84 112l66 56 66-56" class="ab-vs" stroke-width="8"/></g></svg></span></div>
           <time datetime="2026-12-29">29 December 2026 · 4 min read</time>
           <h3>From Batch-and-Blast to Journeys People Actually Want</h3>
           <p>Sending the same email to everyone may be convenient, but it rarely makes for a meaningful customer experience. A look at how lifecycle thinking, segmentation and better timing can make communication more relevant.</p>
@@ -1038,7 +1073,7 @@
         </a>
 
         <a class="post-entry" href="/blog/genai-lifecycle-human-touch/">
-          <div class="post-visual post-visual-img"><img src="/og/genai-lifecycle-human-touch.jpg" alt="" loading="lazy" width="1200" height="630" /></div>
+          <div class="post-visual abanner" aria-hidden="true"><span class="abanner-pill">GENAI WORKFLOWS</span><span class="abanner-title">How I Use GenAI in Lifecycle Marketing Without Losing the Human Touch</span><span class="abanner-art"><svg viewBox="0 0 300 300" focusable="false"><circle class="ab-ring" cx="150" cy="150" r="146"/><path class="ab-spark" d="M150 62l17 58 58 17-58 17-17 58-17-58-58-17 58-17z" fill="#6d28d9"/><path class="ab-spark" style="animation-delay:.9s" d="M232 58l7 22 22 7-22 7-7 22-7-22-22-7 22-7z" fill="#c4b5fd"/><path class="ab-spark" style="animation-delay:1.6s" d="M66 196l6 18 18 6-18 6-6 18-6-18-18-6 18-6z" fill="#c4b5fd"/></svg></span></div>
           <time datetime="2026-12-29">29 December 2026 · 4 min read</time>
           <h3>How I Use GenAI in Lifecycle Marketing Without Losing the Human Touch</h3>
           <p>A practical look at how I use ChatGPT, Claude, Gemini and Muse for journey planning, campaign work and workflow thinking, while keeping human judgement in the process.</p>
@@ -1047,7 +1082,7 @@
         <!-- BLOG_POSTS_END -->
 
         <a class="post-entry" href="https://www.linkedin.com/pulse/stop-tracking-opens-3-metrics-actually-matter-2026-harish-kandhasamy-vpnpc" target="_blank" rel="noopener">
-          <div class="post-visual post-visual-img"><img src="/og/linkedin-stop-tracking-opens.jpg" alt="" loading="lazy" width="1200" height="630" /></div>
+          <div class="post-visual abanner" aria-hidden="true"><span class="abanner-pill">LINKEDIN · RETENTION</span><span class="abanner-title">Stop Tracking Opens: The 3 Metrics That Actually Matter for Retention in 2026</span><span class="abanner-art"><svg viewBox="0 0 300 300" focusable="false"><circle class="ab-ring" cx="150" cy="150" r="146"/><circle class="ab-ringp" cx="150" cy="150" r="104" fill="none" stroke="#c4b5fd" stroke-width="5"/><circle cx="150" cy="150" r="104" class="ab-vs" stroke-width="7"/><circle cx="150" cy="150" r="68" class="ab-vs" stroke-width="7"/><circle cx="150" cy="150" r="34" class="ab-vs" stroke-width="7"/><circle cx="150" cy="150" r="11" fill="#6d28d9"/></svg></span></div>
           <time datetime="2026-05-06">6 May 2026</time>
           <h3>Stop Tracking Opens: The 3 Metrics That Actually Matter for Retention in 2026</h3>
           <p>A look at the retention signals that can tell us more than an email open rate.</p>
@@ -1055,7 +1090,7 @@
         </a>
 
         <a class="post-entry" href="https://www.linkedin.com/pulse/retention-new-acquisition-how-build-90-day-engine-harish-kandhasamy-lunwc" target="_blank" rel="noopener">
-          <div class="post-visual post-visual-img"><img src="/og/linkedin-retention-new-acquisition.jpg" alt="" loading="lazy" width="1200" height="630" /></div>
+          <div class="post-visual abanner" aria-hidden="true"><span class="abanner-pill">LINKEDIN · RETENTION</span><span class="abanner-title">Retention Is the New Acquisition: How to Build a 90-Day Post-Purchase Engine</span><span class="abanner-art"><svg viewBox="0 0 300 300" focusable="false"><circle class="ab-ring" cx="150" cy="150" r="146"/><g class="ab-loopspin"><path d="M228 104a92 92 0 1 0 14 62" class="ab-vs" stroke-width="14"/><path d="M72 196a92 92 0 0 0 128 44" stroke="#c4b5fd" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M214 66l30 44-52 4z" fill="#6d28d9"/><path d="M86 234l-30-44 52-4z" fill="#c4b5fd"/></g></svg></span></div>
           <time datetime="2026-04-30">30 April 2026</time>
           <h3>Retention Is the New Acquisition: How to Build a 90-Day Post-Purchase Engine</h3>
           <p>Thoughts on building a post-purchase journey that keeps the relationship going and gives customers reasons to return.</p>
@@ -1063,7 +1098,7 @@
         </a>
 
         <a class="post-entry" href="https://www.linkedin.com/pulse/lifecycle-marketers-guide-generative-ai-from-coding-harish-kandhasamy-9suue" target="_blank" rel="noopener">
-          <div class="post-visual post-visual-img"><img src="/og/linkedin-lifecycle-guide-generative-ai.jpg" alt="" loading="lazy" width="1200" height="630" /></div>
+          <div class="post-visual abanner" aria-hidden="true"><span class="abanner-pill">LINKEDIN · AI</span><span class="abanner-title">The Lifecycle Marketer&rsquo;s Guide to Generative AI: From Copywriting to Coding</span><span class="abanner-art"><svg viewBox="0 0 300 300" focusable="false"><circle class="ab-ring" cx="150" cy="150" r="146"/><text x="150" y="168" text-anchor="middle" font-size="92" font-weight="800" fill="#6d28d9">&lt;/&gt;</text><rect class="ab-caret" x="118" y="196" width="64" height="9" rx="4" fill="#c4b5fd"/></svg></span></div>
           <time datetime="2026-04-22">22 April 2026</time>
           <h3>The Lifecycle Marketer&rsquo;s Guide to Generative AI: From Copywriting to Coding</h3>
           <p>How AI can support lifecycle marketing across planning, workflows and execution, not just writing copy.</p>
@@ -1071,7 +1106,7 @@
         </a>
 
         <a class="post-entry" href="https://www.linkedin.com/pulse/why-batch-blast-finally-lethal-strategy-2026-harish-kandhasamy-qmulc" target="_blank" rel="noopener">
-          <div class="post-visual post-visual-img"><img src="/og/linkedin-batch-blast-lethal.jpg" alt="" loading="lazy" width="1200" height="630" /></div>
+          <div class="post-visual abanner" aria-hidden="true"><span class="abanner-pill">LINKEDIN · EMAIL MARKETING</span><span class="abanner-title">Why &lsquo;Batch and Blast&rsquo; Is Finally a Lethal Strategy in 2026</span><span class="abanner-art"><svg viewBox="0 0 300 300" focusable="false"><circle class="ab-ring" cx="150" cy="150" r="146"/><path d="M62 118l128-56v176l-128-56z" class="ab-vs" stroke-width="8"/><path d="M190 62v176" class="ab-vs" stroke-width="8"/><path d="M92 186l16 62" class="ab-vs" stroke-width="10"/><path class="ab-wave" d="M214 104a64 64 0 0 1 0 92" stroke="#c4b5fd" stroke-width="8" fill="none" stroke-linecap="round"/><path class="ab-wave" style="animation-delay:.55s" d="M238 82a96 96 0 0 1 0 136" stroke="#6d28d9" stroke-width="8" fill="none" stroke-linecap="round"/></svg></span></div>
           <time datetime="2026-04-08">8 April 2026</time>
           <h3>Why &lsquo;Batch and Blast&rsquo; Is Finally a Lethal Strategy in 2026</h3>
           <p>Why the same message sent to everyone is becoming harder to justify, and what a more relevant approach looks like.</p>
