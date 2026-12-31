@@ -404,7 +404,7 @@ const pageScript = `<script>
         document.documentElement.setAttribute("data-theme", next);
         syncToggle();
       }
-      if (btn.classList.contains("about-portrait-btn") && !reducedMotion && !btn.classList.contains("nudging")) {
+      if (btn.classList.contains("nudge-portrait") && !reducedMotion && !btn.classList.contains("nudging")) {
         var bubble = btn.querySelector(".nudge-bubble");
         if (bubble) bubble.textContent = next === "dark" ? "Okay, okay... lights out" : "I'm up, I'm up!";
         btn.classList.add("nudging", next === "dark" ? "nudge-sleep" : "nudge-wake");
