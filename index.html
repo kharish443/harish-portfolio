@@ -24,12 +24,11 @@
 <meta id="theme-color" name="theme-color" content="#34146e" />
 <script>
 (function(){
-  var theme = null;
-  try { theme = window.localStorage.getItem('harish-theme'); } catch(e) {}
-  if (theme !== 'dark' && theme !== 'light') {
-    theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  }
-  document.documentElement.setAttribute('data-theme', theme);
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  function apply(){ document.documentElement.setAttribute('data-theme', mq.matches ? 'dark' : 'light'); }
+  apply();
+  if (mq.addEventListener) mq.addEventListener('change', apply);
+  else if (mq.addListener) mq.addListener(apply);
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1283,7 +1282,6 @@
       <a href="/about/">About</a>
       <a href="/contact/">Contact</a>
     </nav>
-    <p class="hint">Tap the portrait, or press Enter</p>
   </div>
 </section>
 
@@ -1777,7 +1775,6 @@
         setTimeout(function(){ document.documentElement.classList.remove("theme-animating"); }, 420);
       }
       applyTheme(next);
-      try { window.localStorage.setItem("harish-theme", next); } catch(e) {}
     });
   });
 

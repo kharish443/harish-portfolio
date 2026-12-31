@@ -345,7 +345,7 @@ function prettyDate(iso) {
 /* ---------------- design extraction from index.html ---------------- */
 const indexHtml = fs.readFileSync(indexPath, 'utf8');
 const styles = [...indexHtml.matchAll(/<style[^>]*>[\s\S]*?<\/style>/g)].map((m) => m[0]).join('\n');
-const themeInit = (indexHtml.match(/<script>\s*\(function\(\)\{\s*var theme[\s\S]*?<\/script>/) || [''])[0];
+const themeInit = (indexHtml.match(/<script>\s*\(function\(\)\{\s*var mq[\s\S]*?<\/script>/) || [''])[0];
 const fontLinks = [...indexHtml.matchAll(/<link[^>]+fonts\.(?:googleapis|gstatic)\.com[^>]*>/g)]
   .map((m) => m[0])
   .join('\n');
@@ -400,7 +400,6 @@ const pageScript = `<script>
         setTimeout(function(){ document.documentElement.classList.remove("theme-animating"); }, 420);
       }
       document.documentElement.setAttribute("data-theme", next);
-      try { window.localStorage.setItem("harish-theme", next); } catch(e) {}
       syncToggle();
     });
   });
