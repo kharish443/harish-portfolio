@@ -395,12 +395,24 @@ const pageScript = `<script>
   document.querySelectorAll("[data-theme-toggle]").forEach(function(btn){
     btn.addEventListener("click", function(){
       var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        document.documentElement.classList.add("theme-animating");
-        setTimeout(function(){ document.documentElement.classList.remove("theme-animating"); }, 420);
+      var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function doToggle(){
+        if (!reducedMotion) {
+          document.documentElement.classList.add("theme-animating");
+          setTimeout(function(){ document.documentElement.classList.remove("theme-animating"); }, 420);
+        }
+        document.documentElement.setAttribute("data-theme", next);
+        syncToggle();
       }
-      document.documentElement.setAttribute("data-theme", next);
-      syncToggle();
+      if (btn.classList.contains("about-portrait-btn") && !reducedMotion && !btn.classList.contains("nudging")) {
+        var bubble = btn.querySelector(".nudge-bubble");
+        if (bubble) bubble.textContent = next === "dark" ? "Okay, okay... lights out" : "I'm up, I'm up!";
+        btn.classList.add("nudging", next === "dark" ? "nudge-sleep" : "nudge-wake");
+        setTimeout(doToggle, 620);
+        setTimeout(function(){ btn.classList.remove("nudging","nudge-sleep","nudge-wake"); }, 1500);
+      } else if (!btn.classList.contains("nudging")) {
+        doToggle();
+      }
     });
   });
   syncToggle();

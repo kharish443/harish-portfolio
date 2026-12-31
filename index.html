@@ -143,6 +143,36 @@
   .about-portrait-btn{position:relative;background:none;border:none;padding:0;cursor:pointer;border-radius:50%;flex:none}
   .about-portrait-btn:focus-visible{outline:3px solid var(--violet);outline-offset:4px}
   .sleep-about{top:-6%;right:-24%}
+
+  /* about portrait nudge */
+  .about-portrait-btn .portrait{transition:filter .4s ease}
+  .about-portrait-btn.nudge-sleep .portrait{animation:nudgeSleep .7s ease forwards}
+  .about-portrait-btn.nudge-wake .portrait{animation:nudgeWake .7s ease}
+  @keyframes nudgeSleep{
+    0%{transform:rotate(0) translateY(0)}
+    35%{transform:rotate(-5deg) translateY(4px)}
+    60%{transform:rotate(3deg) translateY(7px)}
+    100%{transform:rotate(-4deg) translateY(9px) scale(.98);filter:brightness(.82) saturate(.85)}
+  }
+  @keyframes nudgeWake{
+    0%{transform:rotate(-4deg) translateY(9px)}
+    20%{transform:rotate(5deg) translateY(-6px) scale(1.03)}
+    40%{transform:rotate(-5deg) translateY(2px)}
+    60%{transform:rotate(4deg) translateY(-4px)}
+    80%{transform:rotate(-2deg) translateY(0)}
+    100%{transform:rotate(0) translateY(0)}
+  }
+  .nudge-bubble{
+    position:absolute;top:-14px;left:50%;transform:translate(-50%,6px) scale(.85);
+    background:#fff;color:var(--indigo);font-family:var(--mono);font-size:12.5px;font-weight:600;
+    padding:7px 14px;border-radius:999px;white-space:nowrap;opacity:0;pointer-events:none;z-index:3;
+    box-shadow:0 10px 24px -10px rgba(52,20,110,.55);transition:opacity .25s ease,transform .25s cubic-bezier(.5,1.6,.4,1);
+  }
+  :root[data-theme="dark"] .nudge-bubble{background:#2a1a52;color:#e9ddff}
+  .about-portrait-btn.nudging .nudge-bubble{opacity:1;transform:translate(-50%,0) scale(1)}
+  @media (prefers-reduced-motion: reduce){
+    .about-portrait-btn.nudge-sleep .portrait,.about-portrait-btn.nudge-wake .portrait{animation:none}
+  }
   .splash h1{
     margin:0;font-size:clamp(46px,9vw,72px);font-weight:800;letter-spacing:-.025em;line-height:1.02;
   }
@@ -1644,7 +1674,7 @@
     <h2 class="page-title" id="about-h" data-type="A little about me">A little about me</h2>
     <div class="fade-in">
       <div class="about-head">
-        <button type="button" class="about-portrait-btn" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false" title="Tap to switch theme"><img class="portrait portrait-light" src="/assets/img-a8a1f13d65.jpeg" alt="Portrait of Harish, lifecycle and marketing operations professional" /><img class="portrait portrait-dark" src="/assets/img-dark-portrait.jpeg" alt="" aria-hidden="true" /><span class="sleep sleep-about" aria-hidden="true"><span class="moon">☾</span><span class="zzz">z z z</span></span></button>
+        <button type="button" class="about-portrait-btn" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false" title="Tap to switch theme"><img class="portrait portrait-light" src="/assets/img-a8a1f13d65.jpeg" alt="Portrait of Harish, lifecycle and marketing operations professional" /><img class="portrait portrait-dark" src="/assets/img-dark-portrait.jpeg" alt="" aria-hidden="true" /><span class="nudge-bubble" aria-hidden="true"></span><span class="sleep sleep-about" aria-hidden="true"><span class="moon">☾</span><span class="zzz">z z z</span></span></button>
         <div>
           <p class="name">Harish</p>
           <p class="role-line">Senior Associate, Marketing Operations at epocrates, an athenahealth company</p>
@@ -1766,15 +1796,24 @@
   applyTheme(document.documentElement.getAttribute("data-theme") || "light");
   toggles.forEach(function(b){
     b.addEventListener("click", function(){
-      if (!reduced) {
-        toggles.forEach(function(t){ t.classList.remove("spin"); void t.offsetWidth; t.classList.add("spin"); });
-      }
       var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      if (!reduced) {
-        document.documentElement.classList.add("theme-animating");
-        setTimeout(function(){ document.documentElement.classList.remove("theme-animating"); }, 420);
+      function doToggle(){
+        if (!reduced) {
+          toggles.forEach(function(t){ t.classList.remove("spin"); void t.offsetWidth; t.classList.add("spin"); });
+          document.documentElement.classList.add("theme-animating");
+          setTimeout(function(){ document.documentElement.classList.remove("theme-animating"); }, 420);
+        }
+        applyTheme(next);
       }
-      applyTheme(next);
+      if (b.classList.contains("about-portrait-btn") && !reduced && !b.classList.contains("nudging")) {
+        var bubble = b.querySelector(".nudge-bubble");
+        if (bubble) bubble.textContent = next === "dark" ? "Okay, okay... lights out" : "I\'m up, I\'m up!";
+        b.classList.add("nudging", next === "dark" ? "nudge-sleep" : "nudge-wake");
+        setTimeout(doToggle, 620);
+        setTimeout(function(){ b.classList.remove("nudging","nudge-sleep","nudge-wake"); }, 1500);
+      } else if (!b.classList.contains("nudging")) {
+        doToggle();
+      }
     });
   });
 
