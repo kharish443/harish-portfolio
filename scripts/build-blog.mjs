@@ -832,7 +832,11 @@ const SECTION_PAGES = [
   { slug: 'about', label: 'About', title: 'About Harish | Marketing Operations and Lifecycle Marketing', description: 'About Harish Kandhasamy, a Bengaluru-based marketing operations and lifecycle marketing professional who builds automated journeys, campaigns and practical AI workflows.' },
   { slug: 'contact', label: 'Contact', title: 'Contact Harish | Always Up for a Good Conversation', description: 'Contact Harish Kandhasamy to talk lifecycle journeys, marketing automation, AI workflows or ideas. Email, LinkedIn and Instagram links.' },
 ];
-const focusScriptMatch = home.match(/\/\* ---------- cover-flow carousel ---------- \*\/[\s\S]*?(?=\/\* ---------- writing filter ---------- \*\/)/);
+// Anchor on the JS marker (followed by `var carousel`), not the identical CSS
+// comment earlier in the file: matching the CSS comment embedded the rest of
+// index.html (a duplicate hidden page) inside the /focus/ script, which made
+// the journey line compute its width over 10 tabs instead of 5.
+const focusScriptMatch = home.match(/\/\* ---------- cover-flow carousel ---------- \*\/\s+var carousel[\s\S]*?(?=\/\* ---------- writing filter ---------- \*\/)/);
 const focusScript = focusScriptMatch
   ? `<script>\n(function(){\n  "use strict";\n  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;\n${focusScriptMatch[0]}})();\n</script>`
   : '';

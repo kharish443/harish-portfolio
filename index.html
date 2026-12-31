@@ -2016,14 +2016,15 @@
     retention:{ t:"Retention: make the ongoing relationship matter", d:"Retention is about looking after the people who have already chosen you. Recognising milestones, reinforcing value and noticing changes in behaviour can help a brand stay relevant. The best retention communication feels considered, not like another reminder to buy.", b:["Recognises loyalty and continued engagement","Helps identify when interest is changing","Reinforces the value of staying"], f:[["Objective","Reinforce ongoing value and notice when interest starts to change."],["Example audience","Existing subscribers approaching a milestone or renewal."],["Trigger event","A milestone, an approaching renewal, or a change in usage."],["Sample communication","A value recap or a timely renewal reminder with one clear next step."],["Exit condition","The subscription renews or continues, or it lapses."],["Success indicator","Renewal and retention rate."]] },
     winback:{ t:"Win-back: make returning feel worthwhile", d:"Win-back journeys reconnect with people who have become less active. They should offer a clear and genuine reason to return, without pretending nothing has changed. And when someone does not respond, it is important to respect that signal and let the conversation end.", b:["Reopens the conversation without pressure","Offers a relevant reason to return","Respects people who choose not to re-engage"], f:[["Objective","Reopen the conversation with a genuine reason to return."],["Example audience","People who have become inactive or whose subscription has ended."],["Trigger event","An inactivity threshold is reached, or a subscription ends."],["Sample communication","A win-back message offering a relevant reason to come back, without pressure."],["Exit condition","The person returns, or does not respond after the sequence ends."],["Success indicator","Reactivation rate."]] }
   };
-  var panel = document.getElementById("stage-panel");
-  var stageTitle = document.getElementById("stage-title");
-  var stageDesc = document.getElementById("stage-desc");
-  var stageBuilds = document.getElementById("stage-builds");
-  var stageFields = document.getElementById("stage-fields");
-  var tabs = document.querySelectorAll(".stage-tabs button");
-  var journeyFill = document.getElementById("journey-fill");
-  var journeyDots = document.querySelectorAll(".journey-dot");
+  var journeyRoot = document.getElementById("journey") || document;
+  var panel = journeyRoot.querySelector("#stage-panel");
+  var stageTitle = journeyRoot.querySelector("#stage-title");
+  var stageDesc = journeyRoot.querySelector("#stage-desc");
+  var stageBuilds = journeyRoot.querySelector("#stage-builds");
+  var stageFields = journeyRoot.querySelector("#stage-fields");
+  var tabs = journeyRoot.querySelectorAll(".stage-tabs button");
+  var journeyFill = journeyRoot.querySelector("#journey-fill");
+  var journeyDots = journeyRoot.querySelectorAll(".journey-dot");
   function updateJourneyTrack(idx){
     if (journeyFill) journeyFill.style.width = (idx / Math.max(1, tabs.length - 1) * 100) + "%";
     journeyDots.forEach(function(dot, i){
