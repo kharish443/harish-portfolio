@@ -2144,5 +2144,42 @@
   updateCarousel();
 })();
 </script>
+<script>
+/* Happy New Year confetti - homepage only, 1 Jan 2027 IST only */
+(function(){
+  function istToday(){
+    try { return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()); }
+    catch(e){ return ''; }
+  }
+  if (istToday() !== '2027-01-01') return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var canvas=document.createElement('canvas');
+  canvas.id='newyear-confetti'; canvas.setAttribute('aria-hidden','true');
+  canvas.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999';
+  document.body.appendChild(canvas);
+  var ctx=canvas.getContext('2d'), W, H, parts=[], colors=['#7c3aed','#c4b5fd','#c026d3','#fbbf24','#ffffff'];
+  function resize(){ W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight; }
+  resize(); window.addEventListener('resize',resize);
+  function burst(x){
+    for(var i=0;i<70;i++){
+      parts.push({x:x*W,y:H*0.25,vx:(Math.random()-0.5)*9,vy:-(Math.random()*7+4),s:Math.random()*7+4,r:Math.random()*Math.PI,vr:(Math.random()-0.5)*0.3,c:colors[i%colors.length],life:1});
+    }
+  }
+  burst(0.2); setTimeout(function(){burst(0.8);},350); setTimeout(function(){burst(0.5);},700);
+  var start=Date.now();
+  (function tick(){
+    ctx.clearRect(0,0,W,H);
+    parts=parts.filter(function(p){return p.life>0 && p.y<H+30;});
+    parts.forEach(function(p){
+      p.vy+=0.16; p.vx*=0.99; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; p.life-=0.004;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r); ctx.globalAlpha=Math.max(p.life,0);
+      ctx.fillStyle=p.c; ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2); ctx.restore();
+    });
+    if (istToday() !== '2027-01-01') { canvas.remove(); return; }
+    if (parts.length || Date.now()-start<4000) requestAnimationFrame(tick);
+    else canvas.remove();
+  })();
+})();
+</script>
 </body>
 </html>
