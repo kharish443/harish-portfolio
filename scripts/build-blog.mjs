@@ -495,6 +495,7 @@ ${body}
 </main>
 ${extractFooter()}
 ${pageScript}
+${extraScript}
 </body>
 </html>
 `;
