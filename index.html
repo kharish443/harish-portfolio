@@ -122,6 +122,22 @@
     box-shadow:0 12px 26px -10px rgba(20,5,55,.6);border:2px solid var(--disc);
   }
   .tap-badge .badge-sun{display:none}
+
+  .tap-label{
+    position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);z-index:3;
+    background:#fff;color:var(--indigo);font-family:var(--mono);font-size:12px;font-weight:600;
+    padding:6px 14px;border-radius:999px;white-space:nowrap;pointer-events:none;
+    box-shadow:0 10px 24px -10px rgba(20,5,55,.55);border:1px solid var(--disc);
+  }
+  .tap-label .label-light{display:none}
+  :root[data-theme="dark"] .tap-label{background:#2a1a52;color:#e9ddff}
+  :root[data-theme="dark"] .tap-label .label-dark{display:none}
+  :root[data-theme="dark"] .tap-label .label-light{display:inline}
+  .disc:focus-visible{outline:3px solid #fff;outline-offset:5px}
+  @media (prefers-reduced-motion: no-preference){
+    .tap-label{animation:labelBob 2.2s ease-in-out infinite}
+    @keyframes labelBob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-4px)}}
+  }
   :root[data-theme="dark"] .tap-badge{background:#2a1a52;color:#fbbf24}
   :root[data-theme="dark"] .tap-badge .badge-moon{display:none}
   :root[data-theme="dark"] .tap-badge .badge-sun{display:block}
@@ -1307,7 +1323,7 @@
       <button type="button" class="disc nudge-portrait" id="disc-btn" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false" title="Tap to switch theme"><span class="nudge-bubble" aria-hidden="true"></span>
         <img class="portrait-light" src="/assets/img-a8a1f13d65.jpeg" alt="Portrait of Harish, lifecycle and marketing operations professional" /><img class="portrait-dark" src="/assets/img-dark-portrait.jpeg" alt="" aria-hidden="true" />
       </button>
-      <span class="sleep" aria-hidden="true"><span class="moon">☾</span><span class="zzz">z z z</span></span><span class="tap-badge" aria-hidden="true"><span class="badge-moon">☾</span><span class="badge-sun">☀</span></span>
+      <span class="sleep" aria-hidden="true"><span class="moon">☾</span><span class="zzz">z z z</span></span><span class="tap-badge" aria-hidden="true"><span class="badge-moon">☾</span><span class="badge-sun">☀</span></span><span class="tap-label" aria-hidden="true"><span class="label-dark">☾ Tap me to sleep</span><span class="label-light">☀ Tap me to wake up</span></span>
     </div>
     <h1 id="splash-h">I&rsquo;m Harish</h1>
     <p class="splash-role">
@@ -1691,7 +1707,7 @@
     <h2 class="page-title" id="about-h" data-type="A little about me">A little about me</h2>
     <div class="fade-in">
       <div class="about-head">
-        <button type="button" class="about-portrait-btn nudge-portrait" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false" title="Tap to switch theme"><img class="portrait portrait-light" src="/assets/img-a8a1f13d65.jpeg" alt="Portrait of Harish, lifecycle and marketing operations professional" /><img class="portrait portrait-dark" src="/assets/img-dark-portrait.jpeg" alt="" aria-hidden="true" /><span class="nudge-bubble" aria-hidden="true"></span><span class="sleep sleep-about" aria-hidden="true"><span class="moon">☾</span><span class="zzz">z z z</span></span></button>
+        <button type="button" class="about-portrait-btn nudge-portrait" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false" title="Tap to switch theme"><img class="portrait portrait-light" src="/assets/img-a8a1f13d65.jpeg" alt="Portrait of Harish, lifecycle and marketing operations professional" /><img class="portrait portrait-dark" src="/assets/img-dark-portrait.jpeg" alt="" aria-hidden="true" /><span class="nudge-bubble" aria-hidden="true"></span><span class="sleep sleep-about" aria-hidden="true"><span class="moon">☾</span><span class="zzz">z z z</span></span><span class="tap-badge" aria-hidden="true"><span class="badge-moon">☾</span><span class="badge-sun">☀</span></span><span class="tap-label" aria-hidden="true"><span class="label-dark">☾ Tap me to sleep</span><span class="label-light">☀ Tap me to wake up</span></span></button>
         <div>
           <p class="name">Harish</p>
           <p class="role-line">Senior Associate, Marketing Operations at epocrates, an athenahealth company</p>
