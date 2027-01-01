@@ -590,7 +590,7 @@ for (const [index, post] of posts.entries()) {
   );
   const body = `<section class="page">
   <div class="wrap">
-    <a class="back-link" href="/#writing">&lsaquo; Back to writing</a>
+    <a class="back-link" href="/blog/">&lsaquo; Back to writing</a>
     <article itemscope itemtype="https://schema.org/BlogPosting">
       <header class="post-head">
         <div class="tags" aria-label="Article topics">${post.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
@@ -707,7 +707,7 @@ for (const [index, study] of studies.entries()) {
     : '';
   const body = `<section class="page">
   <div class="wrap">
-    <a class="back-link" href="/#work">&lsaquo; Back to selected work</a>
+    <a class="back-link" href="/work/">&lsaquo; Back to selected work</a>
     <article itemscope itemtype="https://schema.org/Article">
       <header class="post-head">
         <div class="tags" aria-label="${study.kind === 'feature' ? 'Working method topics' : 'Case study topics'}">${study.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
@@ -785,7 +785,6 @@ const workIndexJsonLd = JSON.stringify(
 );
 const workIndexBody = `<section class="page">
   <div class="wrap">
-    <a class="back-link" href="/#work">&lsaquo; Back to selected work</a>
     <h1 class="page-title">Selected work</h1>
     <div class="fade-in">
       <p class="lede">A closer look at the work behind the journeys: renewal and dunning automation, lifecycle journeys, coordinated in-app and push campaigns, plus how I use Gen AI in marketing operations. Each case study covers the context, my role, the approach and what I learned.</p>
