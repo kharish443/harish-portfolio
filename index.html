@@ -115,37 +115,19 @@
   }
   .disc:hover{transform:scale(1.03) rotate(-1.5deg)}
 
-  .tap-badge{
-    position:absolute;bottom:4%;right:0;z-index:3;width:52px;height:52px;border-radius:50%;
-    background:#fff;color:var(--indigo);display:flex;align-items:center;justify-content:center;
-    font-size:24px;line-height:1;pointer-events:none;
-    box-shadow:0 12px 26px -10px rgba(20,5,55,.6);border:2px solid var(--disc);
-  }
-  .tap-badge .badge-sun{display:none}
 
   .disc:focus-visible{outline:3px solid #fff;outline-offset:5px}
 
-  .tap-badge::after{
     content:"";position:absolute;inset:-6px;border-radius:50%;
     border:2px solid rgba(217,184,255,.85);pointer-events:none;
   }
   .disc:active,.about-portrait-btn:active{transform:scale(.96)}
   @media (prefers-reduced-motion: no-preference){
-    .tap-badge::after{animation:badgeRing 2.2s ease-out infinite}
-    @keyframes badgeRing{0%{transform:scale(.8);opacity:.9}70%{transform:scale(1.45);opacity:0}100%{transform:scale(1.45);opacity:0}}
-  }
+    }
   @media (prefers-reduced-motion: no-preference){
   }
-  :root[data-theme="dark"] .tap-badge{background:#2a1a52;color:#fbbf24}
-  :root[data-theme="dark"] .tap-badge .badge-moon{display:none}
-  :root[data-theme="dark"] .tap-badge .badge-sun{display:block}
   @media (prefers-reduced-motion: no-preference){
-    .tap-badge{animation:badgeBounce 2.2s ease-in-out infinite}
-    @keyframes badgeBounce{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-9px) rotate(8deg)}}
-    .disc{animation:discWiggle 5s ease-in-out infinite}
-    @keyframes discWiggle{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(-2.5deg) scale(1.02)}94%{transform:rotate(2.5deg) scale(1.02)}97%{transform:rotate(-1.5deg)}}
-  }
-  .disc img{
+    .disc img{
     width:76%;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 20%;
     display:block;box-shadow:0 18px 40px -14px rgba(20,5,55,.55);
   }
@@ -197,7 +179,7 @@
     position:absolute;top:-14px;left:50%;transform:translate(-50%,6px) scale(.85);
     background:#fff;color:var(--indigo);font-family:var(--mono);font-size:12.5px;font-weight:600;
     padding:7px 14px;border-radius:999px;white-space:nowrap;opacity:0;pointer-events:none;z-index:3;
-    box-shadow:0 10px 24px -10px rgba(52,20,110,.55);transition:opacity .25s ease,transform .25s cubic-bezier(.5,1.6,.4,1);
+    box-shadow:0 10px 24px -10px rgba(52,20,110,.55);transition:opacity .25s ease,transform .25s cubic-bezier(.5,1.6,.4,1);z-index:6;
   }
   :root[data-theme="dark"] .nudge-bubble{background:#2a1a52;color:#e9ddff}
   .nudge-portrait.nudging .nudge-bubble{opacity:1;transform:translate(-50%,0) scale(1)}
@@ -689,11 +671,11 @@
     pointer-events:none;
   }
   .gif-chip.chip-env{left:-44px;bottom:6px;animation:floaty2 5.2s ease-in-out infinite}
-  .gif-chip.chip-spark{right:-40px;top:2px;width:66px;height:66px;animation:floaty3 4.6s ease-in-out infinite}
+  .gif-chip.chip-spark{right:-72px;top:-22px;width:66px;height:66px;animation:floaty3 4.6s ease-in-out infinite}
   @media (max-width:620px){
     .gif-chip{width:60px;height:60px;border-width:3px}
     .gif-chip.chip-env{left:-16px}
-    .gif-chip.chip-spark{right:-12px;width:52px;height:52px}
+    .gif-chip.chip-spark{right:-28px;top:-30px;width:52px;height:52px}
   }
   .sleep .moon{animation:moonSway 4s ease-in-out infinite;transform-origin:50% 80%}
   .sleep .zzz{animation:zzzFloat 2.8s ease-in-out infinite}
@@ -1321,7 +1303,7 @@
       <button type="button" class="disc nudge-portrait" id="disc-btn" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false" title="Tap to switch theme"><span class="nudge-bubble" aria-hidden="true"></span>
         <img class="portrait-light" src="/assets/img-a8a1f13d65.jpeg" alt="Portrait of Harish, lifecycle and marketing operations professional" /><img class="portrait-dark" src="/assets/img-dark-portrait.jpeg" alt="" aria-hidden="true" />
       </button>
-      <span class="sleep" aria-hidden="true"><span class="moon">☾</span><span class="zzz">z z z</span></span><span class="tap-badge" aria-hidden="true"><span class="badge-moon">☾</span><span class="badge-sun">☀</span></span>
+      <span class="sleep" aria-hidden="true"><span class="moon">☾</span><span class="zzz">z z z</span></span>
     </div>
     <h1 id="splash-h">I&rsquo;m Harish</h1>
     <p class="splash-role">
@@ -1705,7 +1687,7 @@
     <h2 class="page-title" id="about-h" data-type="A little about me">A little about me</h2>
     <div class="fade-in">
       <div class="about-head">
-        <button type="button" class="about-portrait-btn nudge-portrait" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false" title="Tap to switch theme"><img class="portrait portrait-light" src="/assets/img-a8a1f13d65.jpeg" alt="Portrait of Harish, lifecycle and marketing operations professional" /><img class="portrait portrait-dark" src="/assets/img-dark-portrait.jpeg" alt="" aria-hidden="true" /><span class="nudge-bubble" aria-hidden="true"></span><span class="sleep sleep-about" aria-hidden="true"><span class="moon">☾</span><span class="zzz">z z z</span></span><span class="tap-badge" aria-hidden="true"><span class="badge-moon">☾</span><span class="badge-sun">☀</span></span></button>
+        <button type="button" class="about-portrait-btn nudge-portrait" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false" title="Tap to switch theme"><img class="portrait portrait-light" src="/assets/img-a8a1f13d65.jpeg" alt="Portrait of Harish, lifecycle and marketing operations professional" /><img class="portrait portrait-dark" src="/assets/img-dark-portrait.jpeg" alt="" aria-hidden="true" /><span class="nudge-bubble" aria-hidden="true"></span><span class="sleep sleep-about" aria-hidden="true"><span class="moon">☾</span><span class="zzz">z z z</span></span></button>
         <div>
           <p class="name">Harish</p>
           <p class="role-line">Senior Associate, Marketing Operations at epocrates, an athenahealth company</p>
